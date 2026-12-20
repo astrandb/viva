@@ -38,7 +38,13 @@ async def test_sensor(
 
 
 @pytest.mark.parametrize(
-    "data_file_name", ["station_166.json", "station_135.json", "station_88.json"]
+    "data_file_name",
+    [
+        "station_166.json",
+        "station_135.json",
+        "station_88.json",
+        "station_12_incomplete.json",
+    ],
 )
 @pytest.mark.usefixtures("entity_registry_enabled_by_default")
 async def test_sensor_additional_stations(

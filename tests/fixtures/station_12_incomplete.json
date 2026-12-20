@@ -1,0 +1,24 @@
+{
+    "GetSingleStationResult": {
+        "ID": 1012,
+        "Name": "Forsmark Incomplete",
+        "Samples": [
+            {
+                "Name": "Vattenstånd",
+                "Value": "-30",
+                "Heading": 0,
+                "Unit": "cm",
+                "Type": "level",
+                "Trend": "",
+                "Msg": "",
+                "Calm": 0,
+                "Updated": "2024-03-11 17:30:00",
+                "StationID": 12,
+                "Quality": "Ok",
+                "WaterLevelReference": "MVY",
+                "WaterLevelOffset": null
+            }
+        ],
+        "Felmeddelande": null
+    }
+}
