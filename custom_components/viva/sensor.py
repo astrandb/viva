@@ -368,9 +368,10 @@ class ViVaSensorSealevelRH2000(ViVaSensor):
                     "WaterLevelOffset"
                     if self.coordinator.data.station_data["Samples"][
                         self.sensor_id
-                    ].get("WaterLevelOffset")
+                    ].get("WaterLevelOffset", 0)
                     is not None
-                    else 0
+                    else 0,
+                    0,
                 )
             )
 
