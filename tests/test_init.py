@@ -2,7 +2,7 @@
 
 from aiohttp import ClientResponseError
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.viva import async_unload_entry
 from custom_components.viva.const import DOMAIN
