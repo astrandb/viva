@@ -13,7 +13,7 @@ This integration will display weather and sealevel information around the Swedis
 ### Preferred download method
 
 - Use Marketplace (HACS), search for viva integration and download it.
-- Restart Home Assistant (Not needed with Marketplace)
+- Installation will start automatically.
 
 ### Manual download method
 
