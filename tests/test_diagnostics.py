@@ -3,8 +3,8 @@
 from http import HTTPStatus
 from typing import cast
 
-from pytest_homeassistant_custom_component.common import MockConfigEntry
-from pytest_homeassistant_custom_component.typing import ClientSessionGenerator
+from pytest_homeassistant.common import MockConfigEntry
+from pytest_homeassistant.typing import ClientSessionGenerator
 from syrupy import SnapshotAssertion
 
 from custom_components.viva.const import DOMAIN
