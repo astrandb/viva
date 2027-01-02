@@ -275,6 +275,7 @@ enable = [
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+addopts = "-p no:respx"
 
 [tool.ruff]
 required-version = ">=0.15.1"
