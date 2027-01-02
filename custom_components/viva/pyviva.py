@@ -5,13 +5,14 @@
 import logging
 from typing import Any, TypedDict
 
-from aiohttp import ClientResponse, ClientResponseError, ClientSession
-
-# import httpx
+from aiohttp import (
+    ClientConnectionError,
+    ClientResponse,
+    ClientResponseError,
+    ClientSession,
+)
 
 API_URL = "https://services.viva.sjofartsverket.se:8080/output/vivaoutputservice.svc/vivastation"
-
-# Old web: http://vivadisplay.sjofartsverket.se/#/station/166
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -131,20 +132,22 @@ class ViVaAPI:
     async def get_all_stations(self) -> list[Station]:
         """Return all stations."""
         try:
-            resp = await self.request("get", "")
+            resp = await self.request("GET", "")
             data = await resp.json()
             result = data["GetStationsResult"]["Stations"]
             return [Station(station_data) for station_data in result]
         except ClientResponseError as exc:
             _LOGGER.error(
-                "API get_data failed. Status: %s, - %s", exc.code, exc.message
+                "API get_all_stations failed. Status: %s, - %s", exc.code, exc.message
             )
+        except ClientConnectionError:
+            _LOGGER.error("API connection error when getting all stations.")
         return []
 
     async def get_station(self, id_no: int) -> SingleStationObservation:
         """Return data from one station."""
 
-        resp = await self.request("get", f"/{id_no}")
+        resp = await self.request("GET", f"/{id_no}")
         data = await resp.json()
         result = data["GetSingleStationResult"]
         res = {}

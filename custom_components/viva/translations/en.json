@@ -6,6 +6,7 @@
     "error": {
       "cannot_connect": "Failed to connect",
       "invalid_auth": "Invalid authentication",
+      "no_stations": "No stations available",
       "unknown": "Unexpected error"
     },
     "step": {

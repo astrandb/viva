@@ -82,6 +82,18 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             SelectOptionDict(value=str(st.id), label=st.name)
             for st in await viva_api.get_all_stations()
         ]
+        if not station_list:
+            return self.async_show_form(
+                step_id="user",
+                data_schema=probatio.Schema(
+                    {
+                        probatio.Required(CONF_ID): SelectSelector(
+                            SelectSelectorConfig(options=station_list)
+                        ),
+                    }
+                ),
+                errors={"base": "no_stations"},
+            )
 
         if user_input is None:
             return self.async_show_form(
