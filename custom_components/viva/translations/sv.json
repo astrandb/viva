@@ -6,6 +6,7 @@
     "error": {
       "cannot_connect": "Kunde inte ansluta",
       "invalid_auth": "Autentisering misslyckades",
+      "no_stations": "Inga stationer tillgängliga",
       "unknown": "Oväntat fel"
     },
     "step": {
